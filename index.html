@@ -5,1022 +5,1508 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MODAVÉ — Wear Your Style. Define Your Identity.</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --obsidian: #111111;
-      --ivory: #FAF8F5;
-      --champagne: #C5A059;
-      --stone: #E8E3DC;
-    }
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--ivory);
-      color: var(--obsidian);
+      background-color: #FAF9F6;
+      color: #141414;
     }
     .font-serif-brand {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond', Georgia, serif;
     }
-    .product-card:hover img {
-      transform: scale(1.04);
+    .gold-accent {
+      color: #B48A4E;
     }
-    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .bg-gold-accent {
+      background-color: #B48A4E;
+    }
+    .border-gold-accent {
+      border-color: #B48A4E;
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-200">
+<body class="min-h-screen flex flex-col">
 
-  <!-- TOP PROMO STRIP -->
-  <div class="bg-[#111111] text-[#FAF8F5] text-xs tracking-widest uppercase py-2.5 px-4 text-center">
-    Complimentary Express Shipping on Orders Above ₹1,999 &nbsp;•&nbsp; Use Code <span class="text-[#C5A059] font-semibold">MODAVE10</span>
+  <!-- Top Announcement Bar -->
+  <div class="bg-[#141414] text-[#FAF9F6] text-xs tracking-widest uppercase py-2 px-4 text-center">
+    Wear Your Style. Define Your Identity. &nbsp;|&nbsp; Free Express Shipping on Orders Above ₹1,999
   </div>
 
-  <!-- NAVBAR -->
-  <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E8E3DC]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <!-- Brand Wordmark -->
-      <a href="#" onclick="resetFilters()" class="flex flex-col">
-        <span class="font-serif-brand text-3xl sm:text-4xl font-bold tracking-[0.18em] leading-none">MODAVÉ</span>
-        <span class="text-[10px] tracking-[0.2em] uppercase text-stone-500 mt-1 hidden sm:block">Wear Your Style. Define Your Identity.</span>
-      </a>
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <button onclick="navigate('shop')" class="flex items-center gap-2 text-left focus:outline-none">
+        <span class="font-serif-brand text-3xl font-bold tracking-wider text-[#141414]">MODAVÉ</span>
+      </button>
 
-      <!-- Category Navigation -->
-      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
-        <button onclick="selectCategory('All')" class="cat-nav hover:text-[#C5A059] transition font-semibold underline underline-offset-8 decoration-[#C5A059]" data-cat="All">All Collections</button>
-        <button onclick="selectCategory('Men')" class="cat-nav hover:text-[#C5A059] transition" data-cat="Men">Men</button>
-        <button onclick="selectCategory('Women')" class="cat-nav hover:text-[#C5A059] transition" data-cat="Women">Women</button>
-        <button onclick="selectCategory('Kids')" class="cat-nav hover:text-[#C5A059] transition" data-cat="Kids">Kids</button>
-        <button onclick="selectCategory('Accessories')" class="cat-nav hover:text-[#C5A059] transition" data-cat="Accessories">Accessories</button>
+      <!-- Category Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-700">
+        <button onclick="setCategory('All')" class="nav-cat hover:text-[#B48A4E] transition font-semibold text-[#141414]" data-cat="All">All Collections</button>
+        <button onclick="setCategory('Men')" class="nav-cat hover:text-[#B48A4E] transition" data-cat="Men">Men</button>
+        <button onclick="setCategory('Women')" class="nav-cat hover:text-[#B48A4E] transition" data-cat="Women">Women</button>
+        <button onclick="setCategory('Kids')" class="nav-cat hover:text-[#B48A4E] transition" data-cat="Kids">Kids</button>
+        <button onclick="setCategory('Accessories')" class="nav-cat hover:text-[#B48A4E] transition" data-cat="Accessories">Accessories</button>
       </nav>
 
-      <!-- Search & Action Icons -->
-      <div class="flex items-center space-x-3 sm:space-x-5">
+      <!-- Search & Action Controls -->
+      <div class="flex items-center gap-3 sm:gap-4">
         <div class="relative hidden sm:block">
-          <input id="searchInput" type="text" placeholder="Search styles..." oninput="debouncedSearch()"
-            class="w-48 lg:w-64 pl-3 pr-8 py-1.5 text-sm bg-white border border-stone-300 rounded-full focus:outline-none focus:border-[#111111]" />
+          <input
+            type="text"
+            id="searchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="Search apparel, watches..."
+            class="w-48 lg:w-64 pl-3 pr-8 py-1.5 text-sm bg-stone-100 border border-stone-200 rounded-full focus:outline-none focus:border-[#B48A4E]"
+          />
           <span class="absolute right-3 top-2 text-stone-400 text-xs">⌕</span>
         </div>
 
-        <!-- Account Button -->
-        <button id="authNavBtn" onclick="openAuthOrProfile()" class="text-sm font-medium px-3.5 py-1.5 rounded-full border border-[#111111] hover:bg-[#111111] hover:text-white transition">
-          Sign In
+        <!-- Account / Auth Button -->
+        <button id="authNavBtn" onclick="openAuthOrProfile()" class="text-sm font-medium px-3 py-1.5 rounded-full border border-stone-300 hover:border-[#141414] transition flex items-center gap-1.5">
+          <span>👤</span>
+          <span id="authNavLabel">Sign In</span>
         </button>
 
-        <!-- Orders History Button -->
-        <button id="ordersNavBtn" onclick="openOrdersModal()" class="hidden text-sm font-medium text-stone-700 hover:text-black">
-          Orders
-        </button>
-
-        <!-- Cart Trigger -->
-        <button onclick="openCartDrawer()" class="relative p-2 rounded-full bg-[#111111] text-white hover:bg-stone-800 transition" aria-label="Open Cart">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-          </svg>
-          <span id="cartBadge" class="absolute -top-1.5 -right-1.5 bg-[#C5A059] text-[#111111] text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        <!-- Cart Button -->
+        <button onclick="toggleCartDrawer(true)" class="relative bg-[#141414] text-white text-sm font-medium px-4 py-1.5 rounded-full hover:bg-stone-800 transition flex items-center gap-2">
+          <span>Bag</span>
+          <span id="cartBadge" class="bg-[#B48A4E] text-white text-xs font-bold px-1.5 py-0.2 rounded-full">0</span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Search & Category Bar -->
-    <div class="md:hidden px-4 pb-3 space-y-2 border-t border-stone-200 pt-2">
-      <input id="mobileSearchInput" type="text" placeholder="Search Men, Women, Kids, Accessories..." oninput="syncMobileSearch()"
-        class="w-full px-3 py-1.5 text-sm bg-white border border-stone-300 rounded-lg focus:outline-none" />
-      <div class="flex space-x-2 overflow-x-auto scrollbar-hide text-xs font-medium">
-        <button onclick="selectCategory('All')" class="px-3 py-1 rounded-full bg-[#111111] text-white">All</button>
-        <button onclick="selectCategory('Men')" class="px-3 py-1 rounded-full bg-white border border-stone-300">Men</button>
-        <button onclick="selectCategory('Women')" class="px-3 py-1 rounded-full bg-white border border-stone-300">Women</button>
-        <button onclick="selectCategory('Kids')" class="px-3 py-1 rounded-full bg-white border border-stone-300">Kids</button>
-        <button onclick="selectCategory('Accessories')" class="px-3 py-1 rounded-full bg-white border border-stone-300">Accessories</button>
+    <!-- Mobile Search & Category Strip -->
+    <div class="md:hidden border-t border-stone-100 px-4 py-2 bg-stone-50 flex flex-col gap-2">
+      <input
+        type="text"
+        oninput="handleSearch(this.value)"
+        placeholder="Search MODAVÉ catalogue..."
+        class="w-full px-3 py-1.5 text-sm bg-white border border-stone-200 rounded-md focus:outline-none focus:border-[#B48A4E]"
+      />
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 text-xs font-medium">
+        <button onclick="setCategory('All')" class="px-3 py-1 rounded-full bg-[#141414] text-white">All</button>
+        <button onclick="setCategory('Men')" class="px-3 py-1 rounded-full bg-white border border-stone-200">Men</button>
+        <button onclick="setCategory('Women')" class="px-3 py-1 rounded-full bg-white border border-stone-200">Women</button>
+        <button onclick="setCategory('Kids')" class="px-3 py-1 rounded-full bg-white border border-stone-200">Kids</button>
+        <button onclick="setCategory('Accessories')" class="px-3 py-1 rounded-full bg-white border border-stone-200">Accessories</button>
       </div>
     </div>
   </header>
 
-  <!-- EDITORIAL HERO BANNER -->
-  <section class="relative bg-[#111111] text-[#FAF8F5] overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <span class="inline-block text-xs uppercase tracking-[0.28em] text-[#C5A059] border border-[#C5A059]/40 px-3 py-1">
-          Season Edit 2026
-        </span>
-        <h1 class="font-serif-brand text-4xl sm:text-6xl font-bold leading-tight">
-          Wear Your Style.<br/>
-          <span class="italic font-normal text-[#C5A059]">Define Your Identity.</span>
-        </h1>
-        <p class="text-stone-300 max-w-xl text-sm sm:text-base leading-relaxed">
-          Curated silhouettes crafted for modern wardrobes across Men, Women, Kids, and Statement Accessories. Designed with breathable fabrics and precision tailoring.
-        </p>
-        <div class="flex flex-wrap gap-4 pt-2">
-          <a href="#catalogue" class="px-7 py-3.5 bg-[#C5A059] text-[#111111] font-semibold text-sm tracking-wider uppercase hover:bg-amber-400 transition">
-            Explore Collection
-          </a>
-          <button onclick="selectCategory('Women')" class="px-7 py-3.5 border border-stone-600 text-white text-sm tracking-wider uppercase hover:border-white transition">
-            Women's Edit
-          </button>
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-[#141414] text-white px-4 py-3 rounded-lg shadow-xl border-l-4 border-[#B48A4E] text-sm"></div>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- VIEW 1: CATALOGUE / SHOP -->
+    <section id="view-shop">
+      <!-- Editorial Hero Banner -->
+      <div class="bg-[#141414] text-[#FAF9F6] rounded-2xl p-6 sm:p-10 mb-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-stone-800">
+        <div class="max-w-xl">
+          <p class="text-xs uppercase tracking-[0.25em] text-[#B48A4E] font-semibold mb-2">Season Collection 2026</p>
+          <h1 class="font-serif-brand text-3xl sm:text-5xl font-bold leading-tight mb-3">
+            Wear Your Style. Define Your Identity.
+          </h1>
+          <p class="text-stone-300 text-sm sm:text-base mb-5">
+            Curated contemporary silhouettes, breathable natural fabrics, and refined accessories crafted for Men, Women, and Kids.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="setCategory('Women')" class="bg-[#B48A4E] text-white text-sm font-semibold px-5 py-2.5 rounded-md hover:opacity-95 transition">Explore Women</button>
+            <button onclick="setCategory('Men')" class="bg-white/10 text-white border border-white/20 text-sm font-semibold px-5 py-2.5 rounded-md hover:bg-white/20 transition">Explore Men</button>
+          </div>
         </div>
-      </div>
-      <div class="lg:col-span-5">
-        <div class="relative rounded-xl overflow-hidden border border-stone-800 shadow-2xl aspect-[4/3]">
-          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=80"
-               alt="MODAVÉ Editorial Fashion" class="w-full h-full object-cover" />
-          <div class="absolute bottom-4 left-4 right-4 bg-black/70 backdrop-blur-sm p-4 rounded-lg border border-white/10">
-            <p class="text-xs uppercase tracking-widest text-[#C5A059]">Signature Craftsmanship</p>
-            <p class="text-sm font-medium mt-0.5">Tailored fits • Real-time stock • Seamless checkout</p>
+        <div class="grid grid-cols-2 gap-3 w-full md:w-auto text-xs">
+          <div class="bg-white/5 border border-white/10 p-4 rounded-xl">
+            <div class="text-[#B48A4E] font-bold text-lg">100%</div>
+            <div class="text-stone-300 mt-1">Verified Stock & Real-Time Variants</div>
+          </div>
+          <div class="bg-white/5 border border-white/10 p-4 rounded-xl">
+            <div class="text-[#B48A4E] font-bold text-lg">4 Curated</div>
+            <div class="text-stone-300 mt-1">Men, Women, Kids & Accessories</div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- PRODUCT CATALOGUE SECTION (MODULE 2) -->
-  <main id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-stone-300 pb-6 mb-8 gap-4">
-      <div>
-        <p class="text-xs uppercase tracking-[0.25em] text-stone-500">Curated Retail</p>
-        <h2 id="catalogueHeading" class="font-serif-brand text-3xl sm:text-4xl font-bold mt-1">All Collections</h2>
+      <!-- Filter Bar & Status -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-stone-200">
+        <div>
+          <h2 id="catalogueHeading" class="font-serif-brand text-2xl font-bold text-[#141414]">All Collections</h2>
+          <p id="catalogueCount" class="text-xs text-stone-500 mt-0.5">Showing 12 products</p>
+        </div>
+        <div class="flex items-center gap-3 text-sm">
+          <label class="text-stone-600 text-xs font-medium">Availability:</label>
+          <select id="stockFilter" onchange="renderCatalogue()" class="bg-white border border-stone-300 rounded-md px-3 py-1.5 text-xs focus:outline-none focus:border-[#B48A4E]">
+            <option value="all">All Items</option>
+            <option value="in_stock">In Stock Only</option>
+          </select>
+          <select id="sortFilter" onchange="renderCatalogue()" class="bg-white border border-stone-300 rounded-md px-3 py-1.5 text-xs focus:outline-none focus:border-[#B48A4E]">
+            <option value="featured">Featured</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+          </select>
+        </div>
       </div>
-      <p id="productCountLabel" class="text-sm text-stone-600">Loading pieces...</p>
-    </div>
 
-    <!-- Product Grid -->
-    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7"></div>
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- VIEW 2: PRODUCT DETAILS & VARIANT SELECTION (MODULE 3) -->
+    <section id="view-product-detail" class="hidden">
+      <button onclick="navigate('shop')" class="text-sm text-stone-600 hover:text-[#141414] font-medium mb-6 inline-flex items-center gap-1">
+        ← Back to Catalogue
+      </button>
+      <div id="productDetailContainer" class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+    </section>
+
+    <!-- VIEW 3: CHECKOUT & ORDER SUMMARY (MODULE 5) -->
+    <section id="view-checkout" class="hidden">
+      <button onclick="navigate('shop')" class="text-sm text-stone-600 hover:text-[#141414] font-medium mb-6 inline-flex items-center gap-1">
+        ← Continue Shopping
+      </button>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Shipping Form -->
+        <div class="lg:col-span-2 bg-white border border-stone-200 rounded-2xl p-6 sm:p-8">
+          <h2 class="font-serif-brand text-2xl font-bold mb-1">Shipping & Delivery Details</h2>
+          <p class="text-xs text-stone-500 mb-6">Complete your address information to confirm your MODAVÉ order.</p>
+
+          <form id="checkoutForm" onsubmit="placeOrder(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Full Name *</label>
+                <input type="text" id="shipName" required class="w-full px-3 py-2 text-sm border border-stone-300 rounded-md focus:outline-none focus:border-[#B48A4E]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Phone Number (10 digits) *</label>
+                <input type="tel" id="shipPhone" pattern="[0-9]{10}" placeholder="9876543210" required class="w-full px-3 py-2 text-sm border border-stone-300 rounded-md focus:outline-none focus:border-[#B48A4E]" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Street Address *</label>
+              <input type="text" id="shipAddress" placeholder="House/Flat No., Street, Locality" required class="w-full px-3 py-2 text-sm border border-stone-300 rounded-md focus:outline-none focus:border-[#B48A4E]" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">City *</label>
+                <input type="text" id="shipCity" required class="w-full px-3 py-2 text-sm border border-stone-300 rounded-md focus:outline-none focus:border-[#B48A4E]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">State *</label>
+                <input type="text" id="shipState" required class="w-full px-3 py-2 text-sm border border-stone-300 rounded-md focus:outline-none focus:border-[#B48A4E]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-700 mb-1">PIN Code (6 digits) *</label>
+                <input type="text" id="shipPin" pattern="[0-9]{6}" placeholder="400001" required class="w-full px-3 py-2 text-sm border border-stone-300 rounded-md focus:outline-none focus:border-[#B48A4E]" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Payment Method *</label>
+              <select id="shipPayment" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-md bg-white focus:outline-none focus:border-[#B48A4E]">
+                <option value="UPI / Instant Pay">UPI / Instant Pay</option>
+                <option value="Credit / Debit Card">Credit / Debit Card</option>
+                <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+              </select>
+            </div>
+
+            <div id="checkoutError" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 p-3 rounded-md"></div>
+
+            <button type="submit" class="w-full bg-[#141414] text-white font-semibold py-3 rounded-md hover:bg-stone-800 transition mt-2">
+              Confirm & Place Order
+            </button>
+          </form>
+        </div>
+
+        <!-- Order Summary Panel -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-6 h-fit">
+          <h3 class="font-serif-brand text-xl font-bold border-b border-stone-200 pb-3 mb-4">Order Summary</h3>
+          <div id="checkoutSummaryItems" class="space-y-3 text-sm max-h-64 overflow-y-auto pr-1 mb-4"></div>
+          <div class="border-t border-stone-200 pt-3 space-y-2 text-sm">
+            <div class="flex justify-between text-stone-600">
+              <span>Subtotal</span>
+              <span id="checkoutSubtotal">₹0</span>
+            </div>
+            <div class="flex justify-between text-stone-600">
+              <span>Shipping</span>
+              <span id="checkoutShipping">₹0</span>
+            </div>
+            <div class="flex justify-between text-stone-600">
+              <span>Estimated GST (5%)</span>
+              <span id="checkoutTax">₹0</span>
+            </div>
+            <div class="flex justify-between font-bold text-base text-[#141414] border-t border-stone-200 pt-2">
+              <span>Final Payable</span>
+              <span id="checkoutTotal">₹0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ORDER CONFIRMATION (MODULE 5) -->
+    <section id="view-confirmation" class="hidden">
+      <div id="confirmationContainer" class="max-w-2xl mx-auto bg-white border border-stone-200 rounded-2xl p-8 text-center"></div>
+    </section>
+
+    <!-- VIEW 5: CUSTOMER PROFILE & ORDER HISTORY (MODULE 1 & MODULE 5) -->
+    <section id="view-profile" class="hidden">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="font-serif-brand text-3xl font-bold">My MODAVÉ Account</h2>
+          <p class="text-xs text-stone-500">Manage your profile details and inspect your past orders.</p>
+        </div>
+        <button onclick="logoutUser()" class="px-4 py-2 text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-md hover:bg-red-100 transition">
+          Log Out
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Profile Management Card -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-6 h-fit">
+          <h3 class="font-serif-brand text-xl font-bold mb-4">Profile Details</h3>
+          <form onsubmit="updateProfile(event)" class="space-y-3 text-sm">
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">Full Name</label>
+              <input type="text" id="profName" required class="w-full px-3 py-2 border border-stone-300 rounded-md" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">Email Address</label>
+              <input type="email" id="profEmail" disabled class="w-full px-3 py-2 border border-stone-200 bg-stone-100 text-stone-500 rounded-md" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">Phone Number</label>
+              <input type="tel" id="profPhone" pattern="[0-9]{10}" placeholder="10-digit mobile" class="w-full px-3 py-2 border border-stone-300 rounded-md" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">Default Shipping Address</label>
+              <textarea id="profAddress" rows="2" class="w-full px-3 py-2 border border-stone-300 rounded-md"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-[#141414] text-white font-semibold py-2 rounded-md hover:bg-stone-800 transition">
+              Save Profile Changes
+            </button>
+          </form>
+        </div>
+
+        <!-- Order History List -->
+        <div class="lg:col-span-2 bg-white border border-stone-200 rounded-2xl p-6">
+          <h3 class="font-serif-brand text-xl font-bold mb-4">Order History</h3>
+          <div id="orderHistoryList" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- FOOTER -->
-  <footer class="bg-[#111111] text-stone-400 border-t border-stone-800 mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
-      <div>
-        <h3 class="font-serif-brand text-2xl font-bold tracking-[0.2em] text-white">MODAVÉ</h3>
-        <p class="mt-2 text-xs tracking-widest uppercase text-[#C5A059]">Wear Your Style. Define Your Identity.</p>
-        <p class="mt-3 text-stone-400 leading-relaxed">Modern B2C fashion storefront delivering curated apparel and accessories across India.</p>
+  <!-- AUTHENTICATION MODAL (MODULE 1) -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 relative border border-stone-200 shadow-2xl">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-stone-400 hover:text-stone-800 text-lg">✕</button>
+      <div class="text-center mb-6">
+        <div class="font-serif-brand text-2xl font-bold tracking-wider">MODAVÉ</div>
+        <p class="text-xs text-stone-500 mt-1">Sign in or create an account to manage orders & cart</p>
       </div>
-      <div>
-        <h4 class="text-white font-semibold uppercase tracking-wider text-xs mb-3">Collections</h4>
-        <ul class="space-y-2">
-          <li><button onclick="selectCategory('Men')" class="hover:text-white">Men's Apparel</button></li>
-          <li><button onclick="selectCategory('Women')" class="hover:text-white">Women's Apparel</button></li>
-          <li><button onclick="selectCategory('Kids')" class="hover:text-white">Kids' Wear</button></li>
-          <li><button onclick="selectCategory('Accessories')" class="hover:text-white">Accessories</button></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="text-white font-semibold uppercase tracking-wider text-xs mb-3">Customer Care</h4>
-        <p>Support: care@modave.in</p>
-        <p class="mt-1">Free shipping on orders above ₹1,999</p>
-        <p class="mt-1">7-Day Easy Size Exchange</p>
-      </div>
-    </div>
-  </footer>
 
-  <!-- ========================================================= -->
-  <!-- MODAL 1: PRODUCT DETAILS & VARIANT SELECTION (MODULE 3)   -->
-  <!-- ========================================================= -->
-  <div id="productModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 relative animate-fadeIn">
-      <button onclick="closeModal('productModal')" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 text-black font-bold shadow hover:bg-black hover:text-white transition">✕</button>
-      <div class="bg-stone-100 h-72 md:h-auto">
-        <img id="modalProdImg" src="" alt="" class="w-full h-full object-cover" />
+      <!-- Tabs -->
+      <div class="grid grid-cols-2 border-b border-stone-200 mb-5 text-sm font-semibold">
+        <button id="tabLogin" onclick="switchAuthTab('login')" class="pb-2.5 border-b-2 border-[#141414] text-[#141414]">Sign In</button>
+        <button id="tabRegister" onclick="switchAuthTab('register')" class="pb-2.5 text-stone-400">Create Account</button>
       </div>
-      <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+
+      <div id="authError" class="hidden mb-4 text-xs text-red-700 bg-red-50 border border-red-200 p-2.5 rounded-md"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4 text-sm">
         <div>
-          <span id="modalProdCategory" class="text-xs uppercase tracking-widest text-[#C5A059] font-semibold"></span>
-          <h3 id="modalProdName" class="font-serif-brand text-3xl font-bold mt-1"></h3>
-          <p id="modalProdPrice" class="text-xl font-semibold mt-2"></p>
-          <p id="modalProdDesc" class="text-sm text-stone-600 mt-3 leading-relaxed"></p>
-
-          <!-- Size Selector -->
-          <div class="mt-5">
-            <label class="block text-xs uppercase tracking-wider font-semibold text-stone-700 mb-2">Select Size</label>
-            <div id="modalSizes" class="flex flex-wrap gap-2"></div>
-          </div>
-
-          <!-- Color Selector -->
-          <div class="mt-4">
-            <label class="block text-xs uppercase tracking-wider font-semibold text-stone-700 mb-2">Select Colour</label>
-            <div id="modalColors" class="flex flex-wrap gap-2.5"></div>
-          </div>
-
-          <!-- Variant Stock Status -->
-          <div class="mt-4 p-3 rounded-lg bg-stone-50 border border-stone-200 flex items-center justify-between text-xs">
-            <span class="text-stone-600 font-medium">Variant Availability:</span>
-            <span id="modalStockStatus" class="font-semibold">Select size & colour</span>
-          </div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Email Address *</label>
+          <input type="email" id="loginEmail" required placeholder="customer@modave.in" class="w-full px-3 py-2 border border-stone-300 rounded-md focus:outline-none focus:border-[#B48A4E]" />
         </div>
-
-        <div class="space-y-2">
-          <p id="modalError" class="text-xs text-red-600 font-medium hidden"></p>
-          <button id="modalAddToCartBtn" onclick="handleAddToCart()"
-            class="w-full py-3.5 bg-[#111111] text-white text-sm font-semibold uppercase tracking-wider rounded-lg hover:bg-stone-800 disabled:bg-stone-300 disabled:cursor-not-allowed transition">
-            Add to Shopping Bag
-          </button>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Password *</label>
+          <input type="password" id="loginPassword" required placeholder="Minimum 6 characters" class="w-full px-3 py-2 border border-stone-300 rounded-md focus:outline-none focus:border-[#B48A4E]" />
         </div>
-      </div>
+        <button type="submit" class="w-full bg-[#141414] text-white font-semibold py-2.5 rounded-md hover:bg-stone-800 transition">
+          Sign In
+        </button>
+        <p class="text-[11px] text-stone-500 text-center">
+          Demo Account: <strong>demo@modave.in</strong> / <strong>Modave@123</strong>
+        </p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Full Name *</label>
+          <input type="text" id="regName" required placeholder="Aarav Sharma" class="w-full px-3 py-2 border border-stone-300 rounded-md focus:outline-none focus:border-[#B48A4E]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Email Address *</label>
+          <input type="email" id="regEmail" required placeholder="aarav@example.com" class="w-full px-3 py-2 border border-stone-300 rounded-md focus:outline-none focus:border-[#B48A4E]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Password (min 6 chars, 1 number) *</label>
+          <input type="password" id="regPassword" required placeholder="Create password" class="w-full px-3 py-2 border border-stone-300 rounded-md focus:outline-none focus:border-[#B48A4E]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Confirm Password *</label>
+          <input type="password" id="regConfirm" required placeholder="Confirm password" class="w-full px-3 py-2 border border-stone-300 rounded-md focus:outline-none focus:border-[#B48A4E]" />
+        </div>
+        <button type="submit" class="w-full bg-[#141414] text-white font-semibold py-2.5 rounded-md hover:bg-stone-800 transition">
+          Register Account
+        </button>
+      </form>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL 2: AUTHENTICATION & PROFILE MANAGEMENT (MODULE 1)   -->
-  <!-- ========================================================= -->
-  <div id="authModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
-      <button onclick="closeModal('authModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 hover:bg-black hover:text-white transition">✕</button>
-
-      <!-- Logged-out View: Login / Register Tabs -->
-      <div id="authFormsContainer">
-        <div class="text-center mb-6">
-          <h3 class="font-serif-brand text-3xl font-bold tracking-wider">MODAVÉ</h3>
-          <p class="text-xs text-stone-500 mt-1">Access your personal wardrobe & orders</p>
-        </div>
-
-        <div class="grid grid-cols-2 border-b border-stone-200 mb-5 text-sm font-semibold">
-          <button id="tabLogin" onclick="switchAuthTab('login')" class="pb-2.5 border-b-2 border-[#111111] text-[#111111]">Sign In</button>
-          <button id="tabRegister" onclick="switchAuthTab('register')" class="pb-2.5 text-stone-400">Create Account</button>
-        </div>
-
-        <p id="authErrorBox" class="hidden mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700"></p>
-
-        <!-- Login Form -->
-        <form id="loginForm" onsubmit="submitLogin(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Email Address</label>
-            <input type="email" id="loginEmail" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 border border-stone-300 rounded-lg text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Password</label>
-            <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full px-3.5 py-2.5 border border-stone-300 rounded-lg text-sm" />
-          </div>
-          <button type="submit" class="w-full py-3 bg-[#111111] text-white text-sm font-semibold uppercase tracking-wider rounded-lg hover:bg-stone-800">
-            Sign In
-          </button>
-        </form>
-
-        <!-- Register Form -->
-        <form id="registerForm" onsubmit="submitRegister(event)" class="space-y-3.5 hidden">
-          <div>
-            <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Full Name</label>
-            <input type="text" id="regName" required placeholder="Aarav Sharma" class="w-full px-3.5 py-2 border border-stone-300 rounded-lg text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Email Address</label>
-            <input type="email" id="regEmail" required placeholder="aarav@example.com" class="w-full px-3.5 py-2 border border-stone-300 rounded-lg text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Mobile Number (10-digit)</label>
-            <input type="tel" id="regPhone" required pattern="[6-9][0-9]{9}" placeholder="9876543210" class="w-full px-3.5 py-2 border border-stone-300 rounded-lg text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Password (Min 6 chars)</label>
-            <input type="password" id="regPassword" required minlength="6" placeholder="Create password" class="w-full px-3.5 py-2 border border-stone-300 rounded-lg text-sm" />
-          </div>
-          <button type="submit" class="w-full py-3 bg-[#111111] text-white text-sm font-semibold uppercase tracking-wider rounded-lg hover:bg-stone-800">
-            Create Account
-          </button>
-        </form>
-      </div>
-
-      <!-- Logged-in Profile Management View -->
-      <div id="profileContainer" class="hidden space-y-4">
-        <div class="border-b border-stone-200 pb-3">
-          <h3 class="font-serif-brand text-2xl font-bold">Customer Profile</h3>
-          <p id="profileEmailDisplay" class="text-xs text-stone-500"></p>
-        </div>
-        <p id="profileMsgBox" class="hidden p-2.5 rounded-lg text-xs"></p>
-        <form onsubmit="submitProfileUpdate(event)" class="space-y-3.5">
-          <div>
-            <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Full Name</label>
-            <input type="text" id="profName" required class="w-full px-3.5 py-2 border border-stone-300 rounded-lg text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Mobile Number</label>
-            <input type="tel" id="profPhone" required pattern="[6-9][0-9]{9}" class="w-full px-3.5 py-2 border border-stone-300 rounded-lg text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Default Shipping Address</label>
-            <textarea id="profAddress" rows="2" placeholder="House/Flat No, Street, City, PIN" class="w-full px-3.5 py-2 border border-stone-300 rounded-lg text-sm"></textarea>
-          </div>
-          <button type="submit" class="w-full py-2.5 bg-[#111111] text-white text-xs font-semibold uppercase tracking-wider rounded-lg">
-            Save Profile Changes
-          </button>
-        </form>
-        <div class="pt-2 border-t border-stone-200 flex justify-between items-center">
-          <button onclick="closeModal('authModal'); openOrdersModal();" class="text-xs font-semibold underline">View Order History</button>
-          <button onclick="handleLogout()" class="text-xs font-semibold text-red-600 hover:underline">Log Out</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- DRAWER 3: SHOPPING CART MANAGEMENT (MODULE 4)             -->
-  <!-- ========================================================= -->
-  <div id="cartDrawer" class="fixed inset-0 z-50 hidden bg-black/50 flex justify-end">
+  <!-- SHOPPING CART SLIDE-OVER DRAWER (MODULE 4) -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex justify-end">
     <div class="bg-white w-full max-w-md h-full flex flex-col justify-between shadow-2xl">
-      <div class="p-6 border-b border-stone-200 flex items-center justify-between">
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-stone-200 flex items-center justify-between">
         <div>
           <h3 class="font-serif-brand text-2xl font-bold">Shopping Bag</h3>
-          <p id="cartHeaderCount" class="text-xs text-stone-500">0 items</p>
+          <p id="drawerItemCount" class="text-xs text-stone-500">0 items selected</p>
         </div>
-        <button onclick="closeModal('cartDrawer')" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-black hover:text-white">✕</button>
+        <button onclick="toggleCartDrawer(false)" class="text-stone-500 hover:text-[#141414] text-xl">✕</button>
       </div>
 
-      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+      <!-- Cart Items List -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
 
-      <div class="p-6 border-t border-stone-200 bg-stone-50 space-y-3">
+      <!-- Drawer Footer Totals -->
+      <div class="p-5 border-t border-stone-200 bg-stone-50 space-y-3">
         <div class="flex justify-between text-sm text-stone-600">
           <span>Subtotal</span>
-          <span id="cartSubtotal">₹0.00</span>
+          <span id="cartSubtotalDisplay" class="font-semibold text-[#141414]">₹0</span>
         </div>
-        <div class="flex justify-between text-sm text-stone-600">
+        <div class="flex justify-between text-xs text-stone-500">
           <span>Shipping</span>
-          <span id="cartShipping">₹0.00</span>
+          <span id="cartShippingDisplay">Calculated at checkout</span>
         </div>
-        <div class="flex justify-between text-sm text-stone-600">
-          <span>Estimated GST (5%)</span>
-          <span id="cartTax">₹0.00</span>
-        </div>
-        <div class="flex justify-between text-base font-bold pt-2 border-t border-stone-300">
-          <span>Total Payable</span>
-          <span id="cartTotal">₹0.00</span>
-        </div>
-        <button id="proceedCheckoutBtn" onclick="openCheckoutModal()" disabled
-          class="w-full py-3.5 bg-[#111111] text-white text-sm font-semibold uppercase tracking-wider rounded-lg hover:bg-stone-800 disabled:bg-stone-300 disabled:cursor-not-allowed transition">
+        <button id="proceedCheckoutBtn" onclick="proceedToCheckout()" class="w-full bg-[#141414] text-white font-semibold py-3 rounded-md hover:bg-stone-800 transition disabled:opacity-40">
           Proceed to Checkout
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL 4: CHECKOUT & ORDER CONFIRMATION (MODULE 5)         -->
-  <!-- ========================================================= -->
-  <div id="checkoutModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto">
-      <button onclick="closeModal('checkoutModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 hover:bg-black hover:text-white">✕</button>
-
-      <!-- Checkout Form View -->
-      <div id="checkoutFormView">
-        <h3 class="font-serif-brand text-3xl font-bold mb-1">Checkout</h3>
-        <p class="text-xs text-stone-500 mb-6">Complete your shipping details to place your MODAVÉ order</p>
-
-        <p id="checkoutErrorBox" class="hidden mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700"></p>
-
-        <form onsubmit="submitOrder(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Recipient Full Name</label>
-            <input type="text" id="shipName" required class="w-full px-3.5 py-2 border border-stone-300 rounded-lg text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Mobile Number</label>
-            <input type="tel" id="shipPhone" required pattern="[6-9][0-9]{9}" class="w-full px-3.5 py-2 border border-stone-300 rounded-lg text-sm" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Complete Street Address</label>
-            <input type="text" id="shipAddress" required placeholder="Flat 402, Heritage Towers, MG Road" class="w-full px-3.5 py-2 border border-stone-300 rounded-lg text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">City</label>
-            <input type="text" id="shipCity" required placeholder="Bengaluru" class="w-full px-3.5 py-2 border border-stone-300 rounded-lg text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">6-Digit PIN Code</label>
-            <input type="text" id="shipPincode" required pattern="\d{6}" placeholder="560001" class="w-full px-3.5 py-2 border border-stone-300 rounded-lg text-sm" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold uppercase text-stone-600 mb-1">Payment Method</label>
-            <select id="shipPayment" class="w-full px-3.5 py-2 border border-stone-300 rounded-lg text-sm bg-white">
-              <option value="UPI (GPay / PhonePe / Paytm)">UPI (GPay / PhonePe / Paytm)</option>
-              <option value="Credit / Debit Card">Credit / Debit Card</option>
-              <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
-            </select>
-          </div>
-
-          <div class="sm:col-span-2 bg-stone-50 p-4 rounded-xl border border-stone-200 mt-2">
-            <div class="flex justify-between text-sm font-semibold">
-              <span>Order Summary (<span id="chkItemCount">0</span> items)</span>
-              <span id="chkTotalAmount" class="text-lg">₹0.00</span>
-            </div>
-          </div>
-
-          <div class="sm:col-span-2 pt-2">
-            <button type="submit" class="w-full py-3.5 bg-[#111111] text-white text-sm font-semibold uppercase tracking-wider rounded-lg hover:bg-stone-800">
-              Confirm & Place Order
-            </button>
-          </div>
-        </form>
+  <!-- Footer -->
+  <footer class="bg-[#141414] text-stone-400 text-xs mt-16 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="font-serif-brand text-2xl font-bold text-white tracking-wider mb-2">MODAVÉ</div>
+        <p class="text-stone-400">Wear Your Style. Define Your Identity.</p>
+        <p class="mt-2 text-stone-500">Modern B2C Fashion Retail Platform for Men, Women, Kids & Accessories.</p>
       </div>
-
-      <!-- Order Confirmation Receipt View -->
-      <div id="orderConfirmationView" class="hidden text-center py-4 space-y-4">
-        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center text-2xl font-bold">✓</div>
-        <h3 class="font-serif-brand text-3xl font-bold">Order Confirmed!</h3>
-        <p class="text-sm text-stone-600">Thank you for shopping with MODAVÉ. Your order has been recorded.</p>
-        <div id="orderReceiptDetails" class="text-left bg-stone-50 p-4 rounded-xl border border-stone-200 text-xs space-y-1.5"></div>
-        <div class="flex gap-3 justify-center pt-2">
-          <button onclick="closeModal('checkoutModal'); openOrdersModal();" class="px-5 py-2.5 bg-[#111111] text-white text-xs font-semibold uppercase tracking-wider rounded-lg">
-            View My Orders
-          </button>
-          <button onclick="closeModal('checkoutModal')" class="px-5 py-2.5 border border-stone-300 text-xs font-semibold uppercase tracking-wider rounded-lg">
-            Continue Shopping
-          </button>
-        </div>
+      <div>
+        <div class="text-white font-semibold uppercase tracking-wider mb-2">Collections</div>
+        <ul class="space-y-1.5">
+          <li><button onclick="setCategory('Men')" class="hover:text-white">Men's Apparel</button></li>
+          <li><button onclick="setCategory('Women')" class="hover:text-white">Women's Apparel</button></li>
+          <li><button onclick="setCategory('Kids')" class="hover:text-white">Kids' Collection</button></li>
+          <li><button onclick="setCategory('Accessories')" class="hover:text-white">Fashion Accessories</button></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-white font-semibold uppercase tracking-wider mb-2">Customer Care</div>
+        <p>Verified Variant Stock Control</p>
+        <p class="mt-1">Secure Session & Order Tracking</p>
+        <p class="mt-1">Free Shipping above ₹1,999</p>
       </div>
     </div>
-  </div>
+  </footer>
 
-  <!-- ========================================================= -->
-  <!-- MODAL 5: CUSTOMER ORDER HISTORY (MODULE 5)                -->
-  <!-- ========================================================= -->
-  <div id="ordersModal" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl max-h-[85vh] overflow-y-auto">
-      <button onclick="closeModal('ordersModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 hover:bg-black hover:text-white">✕</button>
-      <h3 class="font-serif-brand text-3xl font-bold mb-1">Order History</h3>
-      <p class="text-xs text-stone-500 mb-6">Track all your past MODAVÉ purchases</p>
-      <div id="ordersListContainer" class="space-y-4"></div>
-    </div>
-  </div>
-
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-[#111111] text-white text-xs font-medium px-4 py-3 rounded-lg shadow-xl border border-[#C5A059]"></div>
-
-  <!-- ========================================================= -->
-  <!-- FRONTEND APPLICATION LOGIC                                -->
-  <!-- ========================================================= -->
   <script>
-    let currentUser = null;
+    /* =========================================================================
+       DATA STORE & PRODUCT CATALOGUE (MODULE 2 & MODULE 3)
+       ========================================================================= */
+    const PRODUCTS = [
+      {
+        id: 'MDV-M01',
+        name: 'Tailored Linen Blend Overshirt',
+        category: 'Men',
+        price: 2499,
+        description: 'Breathable European flax-cotton overshirt with horn buttons, structured collar, and relaxed tailored drape.',
+        sizes: ['S', 'M', 'L', 'XL'],
+        colors: [
+          { name: 'Sandstone', hex: '#D8C7B3' },
+          { name: 'Charcoal', hex: '#2B2B2B' }
+        ],
+        stock: {
+          'S-Sandstone': 5, 'M-Sandstone': 8, 'L-Sandstone': 4, 'XL-Sandstone': 0,
+          'S-Charcoal': 3, 'M-Charcoal': 6, 'L-Charcoal': 5, 'XL-Charcoal': 2
+        },
+        badge: 'Bestseller',
+        accentBg: '#EAE3D9'
+      },
+      {
+        id: 'MDV-M02',
+        name: 'Selvedge Slim Tapered Denim',
+        category: 'Men',
+        price: 3199,
+        description: '13oz organic stretch cotton denim crafted for clean everyday structure and lasting comfort.',
+        sizes: ['30', '32', '34', '36'],
+        colors: [
+          { name: 'Raw Indigo', hex: '#1F3044' },
+          { name: 'Washed Slate', hex: '#5C6670' }
+        ],
+        stock: {
+          '30-Raw Indigo': 4, '32-Raw Indigo': 7, '34-Raw Indigo': 5, '36-Raw Indigo': 2,
+          '30-Washed Slate': 2, '32-Washed Slate': 4, '34-Washed Slate': 0, '36-Washed Slate': 3
+        },
+        badge: 'New Arrival',
+        accentBg: '#DDE4EC'
+      },
+      {
+        id: 'MDV-M03',
+        name: 'Merino Knit Polo Sweater',
+        category: 'Men',
+        price: 2799,
+        description: 'Fine-gauge breathable knit polo with ribbed cuffs and minimalist placket for smart-casual styling.',
+        sizes: ['S', 'M', 'L', 'XL'],
+        colors: [
+          { name: 'Espresso', hex: '#3E2C23' },
+          { name: 'Ivory', hex: '#F2EFE9' }
+        ],
+        stock: {
+          'S-Espresso': 4, 'M-Espresso': 6, 'L-Espresso': 3, 'XL-Espresso': 2,
+          'S-Ivory': 5, 'M-Ivory': 4, 'L-Ivory': 2, 'XL-Ivory': 1
+        },
+        badge: '',
+        accentBg: '#E8E2DC'
+      },
+      {
+        id: 'MDV-W01',
+        name: 'Draped Satin Midi Wrap Dress',
+        category: 'Women',
+        price: 3499,
+        description: 'Fluid matte-satin midi silhouette featuring an adjustable waist tie, subtle V-neckline, and side slit.',
+        sizes: ['XS', 'S', 'M', 'L'],
+        colors: [
+          { name: 'Champagne Gold', hex: '#C9A87C' },
+          { name: 'Emerald Noir', hex: '#1B3B32' }
+        ],
+        stock: {
+          'XS-Champagne Gold': 3, 'S-Champagne Gold': 7, 'M-Champagne Gold': 5, 'L-Champagne Gold': 2,
+          'XS-Emerald Noir': 4, 'S-Emerald Noir': 6, 'M-Emerald Noir': 4, 'L-Emerald Noir': 0
+        },
+        badge: 'Signature',
+        accentBg: '#EFE7DC'
+      },
+      {
+        id: 'MDV-W02',
+        name: 'Structured Double-Breasted Blazer',
+        category: 'Women',
+        price: 4299,
+        description: 'Sharp peak-lapel blazer tailored with recycled suiting twill and satin-lined interior.',
+        sizes: ['XS', 'S', 'M', 'L'],
+        colors: [
+          { name: 'Obsidian Black', hex: '#181818' },
+          { name: 'Oatmeal', hex: '#DFD6C7' }
+        ],
+        stock: {
+          'XS-Obsidian Black': 5, 'S-Obsidian Black': 8, 'M-Obsidian Black': 6, 'L-Obsidian Black': 4,
+          'XS-Oatmeal': 2, 'S-Oatmeal': 5, 'M-Oatmeal': 3, 'L-Oatmeal': 2
+        },
+        badge: 'Bestseller',
+        accentBg: '#E4E2DF'
+      },
+      {
+        id: 'MDV-W03',
+        name: 'Pleated High-Waist Palazzo Trousers',
+        category: 'Women',
+        price: 2299,
+        description: 'Wide-leg tailored trousers with front box pleats and concealed side zipper for effortless movement.',
+        sizes: ['XS', 'S', 'M', 'L'],
+        colors: [
+          { name: 'Terracotta', hex: '#A85A48' },
+          { name: 'Cream', hex: '#F3EFE6' }
+        ],
+        stock: {
+          'XS-Terracotta': 4, 'S-Terracotta': 5, 'M-Terracotta': 3, 'L-Terracotta': 2,
+          'XS-Cream': 6, 'S-Cream': 4, 'M-Cream': 5, 'L-Cream': 3
+        },
+        badge: '',
+        accentBg: '#EFE3DF'
+      },
+      {
+        id: 'MDV-K01',
+        name: 'Organic Cotton Chambray Dungaree Set',
+        category: 'Kids',
+        price: 1599,
+        description: 'Soft pre-washed cotton dungarees paired with a striped crew-neck tee for active all-day play.',
+        sizes: ['4-5Y', '6-7Y', '8-9Y', '10-11Y'],
+        colors: [
+          { name: 'Sky Chambray', hex: '#6F8FAF' },
+          { name: 'Sage Mist', hex: '#8FA38B' }
+        ],
+        stock: {
+          '4-5Y-Sky Chambray': 6, '6-7Y-Sky Chambray': 8, '8-9Y-Sky Chambray': 5, '10-11Y-Sky Chambray': 3,
+          '4-5Y-Sage Mist': 4, '6-7Y-Sage Mist': 5, '8-9Y-Sage Mist': 2, '10-11Y-Sage Mist': 4
+        },
+        badge: 'Eco Cotton',
+        accentBg: '#E1E9F0'
+      },
+      {
+        id: 'MDV-K02',
+        name: 'Quilted Lightweight Bomber Jacket',
+        category: 'Kids',
+        price: 1899,
+        description: 'Wind-resistant diamond-quilted bomber with soft jersey lining and easy-glide front zip.',
+        sizes: ['4-5Y', '6-7Y', '8-9Y', '10-11Y'],
+        colors: [
+          { name: 'Mustard Ochre', hex: '#C68B2C' },
+          { name: 'Navy', hex: '#1E2A44' }
+        ],
+        stock: {
+          '4-5Y-Mustard Ochre': 3, '6-7Y-Mustard Ochre': 5, '8-9Y-Mustard Ochre': 4, '10-11Y-Mustard Ochre': 2,
+          '4-5Y-Navy': 6, '6-7Y-Navy': 7, '8-9Y-Navy': 4, '10-11Y-Navy': 3
+        },
+        badge: '',
+        accentBg: '#F1E8D7'
+      },
+      {
+        id: 'MDV-K03',
+        name: 'Festive Embroidered Kurta & Pyjama Set',
+        category: 'Kids',
+        price: 1799,
+        description: 'Hand-loomed cotton-silk blend kurta featuring subtle geometric threadwork and elasticated trousers.',
+        sizes: ['4-5Y', '6-7Y', '8-9Y', '10-11Y'],
+        colors: [
+          { name: 'Marigold', hex: '#D9822B' },
+          { name: 'Ivory Silk', hex: '#F5F0E6' }
+        ],
+        stock: {
+          '4-5Y-Marigold': 0, '6-7Y-Marigold': 0, '8-9Y-Marigold': 0, '10-11Y-Marigold': 0,
+          '4-5Y-Ivory Silk': 0, '6-7Y-Ivory Silk': 0, '8-9Y-Ivory Silk': 0, '10-11Y-Ivory Silk': 0
+        },
+        badge: 'Sold Out',
+        accentBg: '#F3EAD8'
+      },
+      {
+        id: 'MDV-A01',
+        name: 'Minimalist Chronograph Leather Watch',
+        category: 'Accessories',
+        price: 4999,
+        description: '38mm brushed stainless-steel case with sapphire-coated mineral glass and quick-release Italian leather strap.',
+        sizes: ['One Size'],
+        colors: [
+          { name: 'Saddle Tan / Gold', hex: '#9E6234' },
+          { name: 'Jet Black / Silver', hex: '#222222' }
+        ],
+        stock: {
+          'One Size-Saddle Tan / Gold': 7,
+          'One Size-Jet Black / Silver': 5
+        },
+        badge: 'Limited Edition',
+        accentBg: '#ECE5DD'
+      },
+      {
+        id: 'MDV-A02',
+        name: 'Structured Pebble-Grain Crossbody Bag',
+        category: 'Accessories',
+        price: 2899,
+        description: 'Compact vegan pebble-leather satchel with brushed brass clasp, suede lining, and detachable shoulder strap.',
+        sizes: ['One Size'],
+        colors: [
+          { name: 'Cognac', hex: '#8B4513' },
+          { name: 'Taupe', hex: '#9B8F85' }
+        ],
+        stock: {
+          'One Size-Cognac': 6,
+          'One Size-Taupe': 4
+        },
+        badge: 'Bestseller',
+        accentBg: '#EAE4DF'
+      },
+      {
+        id: 'MDV-A03',
+        name: 'Acetate Tortoiseshell Polarized Sunglasses',
+        category: 'Accessories',
+        price: 1999,
+        description: 'Hand-polished cellulose acetate frames fitted with UV400 polarized lenses and spring hinges.',
+        sizes: ['One Size'],
+        colors: [
+          { name: 'Amber Tortoise', hex: '#6B4226' },
+          { name: 'Matte Onyx', hex: '#1F1F1F' }
+        ],
+        stock: {
+          'One Size-Amber Tortoise': 9,
+          'One Size-Matte Onyx': 6
+        },
+        badge: '',
+        accentBg: '#E9E3DC'
+      }
+    ];
+
+    /* =========================================================================
+       STATE & PERSISTENCE (SIMULATED BACKEND + LOCALSTORAGE)
+       ========================================================================= */
+    const STORAGE_KEYS = {
+      USERS: 'modave_users_v1',
+      SESSION: 'modave_session_v1',
+      CART: 'modave_cart_v1',
+      ORDERS: 'modave_orders_v1',
+      STOCK: 'modave_stock_v1'
+    };
+
+    // Simple deterministic hash helper for password storage
+    function hashPassword(str) {
+      let hash = 5381;
+      for (let i = 0; i < str.length; i++) {
+        hash = ((hash << 5) + hash) + str.charCodeAt(i);
+      }
+      return 'mdv_' + (hash >>> 0).toString(16);
+    }
+
+    // Seed demo user & initial stock
+    function initDatabase() {
+      const existingUsers = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+      if (!existingUsers.some(u => u.email === 'demo@modave.in')) {
+        existingUsers.push({
+          id: 'USR-1001',
+          name: 'Riya Kapoor',
+          email: 'demo@modave.in',
+          passwordHash: hashPassword('Modave@123'),
+          phone: '9876543210',
+          address: '402, Altamount Residences, Cumballa Hill, Mumbai 400026'
+        });
+        localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(existingUsers));
+      }
+
+      if (!localStorage.getItem(STORAGE_KEYS.STOCK)) {
+        const stockMap = {};
+        PRODUCTS.forEach(p => {
+          stockMap[p.id] = { ...p.stock };
+        });
+        localStorage.setItem(STORAGE_KEYS.STOCK, JSON.stringify(stockMap));
+      }
+    }
+
+    function getStockMap() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.STOCK) || '{}');
+    }
+
+    function saveStockMap(map) {
+      localStorage.setItem(STORAGE_KEYS.STOCK, JSON.stringify(map));
+    }
+
+    function getProductTotalStock(productId) {
+      const stockMap = getStockMap();
+      const variants = stockMap[productId] || {};
+      return Object.values(variants).reduce((sum, qty) => sum + qty, 0);
+    }
+
+    function getVariantStock(productId, size, color) {
+      const stockMap = getStockMap();
+      const key = `${size}-${color}`;
+      return (stockMap[productId] && typeof stockMap[productId][key] === 'number')
+        ? stockMap[productId][key]
+        : 0;
+    }
+
     let currentCategory = 'All';
     let currentSearch = '';
-    let activeProduct = null;
+    let activeProductId = null;
     let selectedSize = null;
     let selectedColor = null;
-    let cartState = { items: [], summary: { total_items: 0, subtotal: 0, shipping_fee: 0, tax_amount: 0, total_amount: 0 } };
-    let searchTimer = null;
 
-    const formatINR = (val) => `₹${Number(val).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
+    /* =========================================================================
+       UI HELPERS & TOASTS
+       ========================================================================= */
+    let toastTimer = null;
     function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 3200);
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
+    function formatINR(num) {
+      return '₹' + Number(num).toLocaleString('en-IN');
     }
 
-    // ---------------------------------------------------------
-    // INITIALIZATION
-    // ---------------------------------------------------------
-    window.addEventListener('DOMContentLoaded', async () => {
-      await checkSession();
-      await fetchProducts();
-    });
+    function navigate(viewName) {
+      ['view-shop', 'view-product-detail', 'view-checkout', 'view-confirmation', 'view-profile'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-    async function checkSession() {
-      const res = await fetch('/api/auth/me');
-      const data = await res.json();
-      currentUser = data.user;
-      updateAuthUI();
-      if (currentUser) {
-        await fetchCart();
-      } else {
-        cartState = { items: [], summary: { total_items: 0, subtotal: 0, shipping_fee: 0, tax_amount: 0, total_amount: 0 } };
-        renderCart();
-      }
+    /* =========================================================================
+       MODULE 1: USER AUTHENTICATION & PROFILE MANAGEMENT
+       ========================================================================= */
+    function getCurrentUser() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION) || 'null');
     }
 
     function updateAuthUI() {
-      const authBtn = document.getElementById('authNavBtn');
-      const ordersBtn = document.getElementById('ordersNavBtn');
-      if (currentUser) {
-        authBtn.textContent = `Hi, ${currentUser.full_name.split(' ')[0]}`;
-        ordersBtn.classList.remove('hidden');
+      const user = getCurrentUser();
+      const label = document.getElementById('authNavLabel');
+      if (user) {
+        label.textContent = user.name.split(' ')[0];
       } else {
-        authBtn.textContent = 'Sign In';
-        ordersBtn.classList.add('hidden');
+        label.textContent = 'Sign In';
       }
     }
 
-    // ---------------------------------------------------------
-    // MODULE 2: CATALOGUE, CATEGORY FILTER & SEARCH
-    // ---------------------------------------------------------
-    function selectCategory(cat) {
-      currentCategory = cat;
-      document.getElementById('catalogueHeading').textContent = cat === 'All' ? 'All Collections' : `${cat}'s Collection`;
-      document.querySelectorAll('.cat-nav').forEach(btn => {
-        if (btn.dataset.cat === cat) {
-          btn.classList.add('font-semibold', 'underline', 'underline-offset-8', 'decoration-[#C5A059]');
-        } else {
-          btn.classList.remove('font-semibold', 'underline', 'underline-offset-8', 'decoration-[#C5A059]');
-        }
-      });
-      fetchProducts();
-    }
-
-    function debouncedSearch() {
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => {
-        currentSearch = document.getElementById('searchInput').value.trim();
-        fetchProducts();
-      }, 250);
-    }
-
-    function syncMobileSearch() {
-      document.getElementById('searchInput').value = document.getElementById('mobileSearchInput').value;
-      debouncedSearch();
-    }
-
-    function resetFilters() {
-      document.getElementById('searchInput').value = '';
-      document.getElementById('mobileSearchInput').value = '';
-      currentSearch = '';
-      selectCategory('All');
-    }
-
-    async function fetchProducts() {
-      const params = new URLSearchParams();
-      if (currentCategory !== 'All') params.append('category', currentCategory);
-      if (currentSearch) params.append('search', currentSearch);
-
-      const res = await fetch(`/api/products?${params.toString()}`);
-      const data = await res.json();
-      renderProducts(data.products || []);
-    }
-
-    function renderProducts(products) {
-      const grid = document.getElementById('productGrid');
-      document.getElementById('productCountLabel').textContent = `${products.length} piece${products.length === 1 ? '' : 's'} available`;
-
-      if (products.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-16 text-stone-500">No fashion items matched your filter. Try another keyword or category.</div>`;
-        return;
-      }
-
-      grid.innerHTML = products.map(p => `
-        <div onclick="openProductModal(${p.id})" class="product-card group cursor-pointer bg-white rounded-xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col justify-between">
-          <div>
-            <div class="relative aspect-[4/5] bg-stone-100 overflow-hidden">
-              <img src="${p.image_url}" alt="${p.name}" class="w-full h-full object-cover transition duration-500" />
-              ${p.badge ? `<span class="absolute top-3 left-3 bg-[#111111] text-[#FAF8F5] text-[10px] uppercase tracking-widest px-2.5 py-1">${p.badge}</span>` : ''}
-              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold ${p.in_stock ? 'bg-white/95 text-emerald-700' : 'bg-red-600 text-white'}">
-                ${p.in_stock ? `${p.total_stock} in stock` : 'Sold Out'}
-              </span>
-            </div>
-            <div class="p-4">
-              <p class="text-[11px] uppercase tracking-widest text-stone-400">${p.category}</p>
-              <h3 class="font-semibold text-base mt-1 group-hover:text-[#C5A059] transition">${p.name}</h3>
-              <p class="text-xs text-stone-500 line-clamp-2 mt-1">${p.description}</p>
-            </div>
-          </div>
-          <div class="px-4 pb-4 pt-2 flex items-center justify-between border-t border-stone-100">
-            <span class="font-bold text-base">${formatINR(p.price)}</span>
-            <span class="text-xs font-semibold uppercase tracking-wider underline">Select Options</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // ---------------------------------------------------------
-    // MODULE 3: PRODUCT DETAILS & VARIANT SELECTION
-    // ---------------------------------------------------------
-    async function openProductModal(productId) {
-      const res = await fetch(`/api/products/${productId}`);
-      const data = await res.json();
-      if (!data.product) return;
-
-      activeProduct = data.product;
-      selectedSize = null;
-      selectedColor = null;
-
-      document.getElementById('modalProdImg').src = activeProduct.image_url;
-      document.getElementById('modalProdCategory').textContent = activeProduct.category;
-      document.getElementById('modalProdName').textContent = activeProduct.name;
-      document.getElementById('modalProdPrice').textContent = formatINR(activeProduct.price);
-      document.getElementById('modalProdDesc').textContent = activeProduct.description;
-      document.getElementById('modalError').classList.add('hidden');
-
-      // Auto-select first in-stock variant for smooth UX
-      const firstAvailable = activeProduct.variants.find(v => v.stock > 0) || activeProduct.variants[0];
-      if (firstAvailable) {
-        selectedSize = firstAvailable.size;
-        selectedColor = firstAvailable.color;
-      }
-
-      renderVariantSelectors();
-      document.getElementById('productModal').classList.remove('hidden');
-    }
-
-    function renderVariantSelectors() {
-      const sizes = [...new Set(activeProduct.variants.map(v => v.size))];
-      const colorsMap = new Map();
-      activeProduct.variants.forEach(v => colorsMap.set(v.color, v.color_hex));
-
-      document.getElementById('modalSizes').innerHTML = sizes.map(s => `
-        <button type="button" onclick="chooseSize('${s}')"
-          class="px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition ${selectedSize === s ? 'bg-[#111111] text-white border-[#111111]' : 'bg-white text-stone-700 border-stone-300 hover:border-black'}">
-          ${s}
-        </button>
-      `).join('');
-
-      document.getElementById('modalColors').innerHTML = Array.from(colorsMap.entries()).map(([color, hex]) => `
-        <button type="button" onclick="chooseColor('${color}')"
-          class="flex items-center space-x-2 px-3 py-1.5 text-xs font-medium rounded-lg border transition ${selectedColor === color ? 'border-[#111111] bg-stone-100 font-semibold' : 'border-stone-300'}">
-          <span class="w-3.5 h-3.5 rounded-full border border-stone-400" style="background-color:${hex}"></span>
-          <span>${color}</span>
-        </button>
-      `).join('');
-
-      updateVariantAvailability();
-    }
-
-    function chooseSize(size) {
-      selectedSize = size;
-      renderVariantSelectors();
-    }
-
-    function chooseColor(color) {
-      selectedColor = color;
-      renderVariantSelectors();
-    }
-
-    function getSelectedVariant() {
-      return activeProduct.variants.find(v => v.size === selectedSize && v.color === selectedColor);
-    }
-
-    function updateVariantAvailability() {
-      const statusEl = document.getElementById('modalStockStatus');
-      const addBtn = document.getElementById('modalAddToCartBtn');
-      const variant = getSelectedVariant();
-
-      if (!variant) {
-        statusEl.textContent = 'Combination unavailable';
-        statusEl.className = 'font-semibold text-amber-600';
-        addBtn.disabled = true;
-        addBtn.textContent = 'Unavailable Combination';
-        return;
-      }
-
-      if (variant.stock > 0) {
-        statusEl.textContent = `In Stock (${variant.stock} units available)`;
-        statusEl.className = 'font-semibold text-emerald-700';
-        addBtn.disabled = false;
-        addBtn.textContent = 'Add to Shopping Bag';
-      } else {
-        statusEl.textContent = 'Out of Stock';
-        statusEl.className = 'font-semibold text-red-600';
-        addBtn.disabled = true;
-        addBtn.textContent = 'Out of Stock';
-      }
-    }
-
-    async function handleAddToCart() {
-      if (!currentUser) {
-        closeModal('productModal');
-        openAuthOrProfile();
-        showToast('Please sign in to add items to your shopping bag.');
-        return;
-      }
-
-      const variant = getSelectedVariant();
-      const errEl = document.getElementById('modalError');
-      if (!variant || variant.stock <= 0) {
-        errEl.textContent = 'Please select an available size and colour.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      const res = await fetch('/api/cart/add', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ variant_id: variant.id, quantity: 1 }),
-      });
-      const data = await res.json();
-
-      if (!res.ok) {
-        errEl.textContent = data.error || 'Could not add item.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      cartState = data;
-      renderCart();
-      closeModal('productModal');
-      showToast('Added to your MODAVÉ shopping bag.');
-    }
-
-    // ---------------------------------------------------------
-    // MODULE 1: AUTHENTICATION & PROFILE MANAGEMENT
-    // ---------------------------------------------------------
     function openAuthOrProfile() {
-      document.getElementById('authErrorBox').classList.add('hidden');
-      document.getElementById('profileMsgBox').classList.add('hidden');
-      if (currentUser) {
-        document.getElementById('authFormsContainer').classList.add('hidden');
-        document.getElementById('profileContainer').classList.remove('hidden');
-        document.getElementById('profileEmailDisplay').textContent = currentUser.email;
-        document.getElementById('profName').value = currentUser.full_name;
-        document.getElementById('profPhone').value = currentUser.phone;
-        document.getElementById('profAddress').value = currentUser.address || '';
+      const user = getCurrentUser();
+      if (user) {
+        renderProfileView();
+        navigate('profile');
       } else {
-        document.getElementById('authFormsContainer').classList.remove('hidden');
-        document.getElementById('profileContainer').classList.add('hidden');
+        switchAuthTab('login');
+        document.getElementById('authModal').classList.remove('hidden');
       }
-      document.getElementById('authModal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+      document.getElementById('authError').classList.add('hidden');
     }
 
     function switchAuthTab(tab) {
-      document.getElementById('authErrorBox').classList.add('hidden');
+      const err = document.getElementById('authError');
+      err.classList.add('hidden');
       if (tab === 'login') {
         document.getElementById('loginForm').classList.remove('hidden');
         document.getElementById('registerForm').classList.add('hidden');
-        document.getElementById('tabLogin').className = 'pb-2.5 border-b-2 border-[#111111] text-[#111111]';
+        document.getElementById('tabLogin').className = 'pb-2.5 border-b-2 border-[#141414] text-[#141414]';
         document.getElementById('tabRegister').className = 'pb-2.5 text-stone-400';
       } else {
         document.getElementById('loginForm').classList.add('hidden');
         document.getElementById('registerForm').classList.remove('hidden');
-        document.getElementById('tabRegister').className = 'pb-2.5 border-b-2 border-[#111111] text-[#111111]';
+        document.getElementById('tabRegister').className = 'pb-2.5 border-b-2 border-[#141414] text-[#141414]';
         document.getElementById('tabLogin').className = 'pb-2.5 text-stone-400';
       }
     }
 
-    async function submitLogin(e) {
-      e.preventDefault();
-      const errBox = document.getElementById('authErrorBox');
-      errBox.classList.add('hidden');
-
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: document.getElementById('loginEmail').value,
-          password: document.getElementById('loginPassword').value,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        errBox.textContent = data.error;
-        errBox.classList.remove('hidden');
-        return;
-      }
-
-      currentUser = data.user;
-      updateAuthUI();
-      await fetchCart();
-      closeModal('authModal');
-      showToast(`Welcome back, ${currentUser.full_name}!`);
+    function showAuthError(msg) {
+      const err = document.getElementById('authError');
+      err.textContent = msg;
+      err.classList.remove('hidden');
     }
 
-    async function submitRegister(e) {
+    function handleRegister(e) {
       e.preventDefault();
-      const errBox = document.getElementById('authErrorBox');
-      errBox.classList.add('hidden');
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const password = document.getElementById('regPassword').value;
+      const confirm = document.getElementById('regConfirm').value;
 
-      const res = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          full_name: document.getElementById('regName').value,
-          email: document.getElementById('regEmail').value,
-          phone: document.getElementById('regPhone').value,
-          password: document.getElementById('regPassword').value,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        errBox.textContent = data.error;
-        errBox.classList.remove('hidden');
-        return;
+      if (name.length < 2) return showAuthError('Please enter your full name.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showAuthError('Please enter a valid email address.');
+      if (password.length < 6 || !/\d/.test(password)) {
+        return showAuthError('Password must be at least 6 characters long and contain at least one number.');
+      }
+      if (password !== confirm) return showAuthError('Passwords do not match.');
+
+      const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+      if (users.some(u => u.email === email)) {
+        return showAuthError('An account with this email already exists. Please sign in.');
       }
 
-      currentUser = data.user;
+      const newUser = {
+        id: 'USR-' + Date.now(),
+        name,
+        email,
+        passwordHash: hashPassword(password),
+        phone: '',
+        address: ''
+      };
+      users.push(newUser);
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+
+      const sessionUser = { id: newUser.id, name: newUser.name, email: newUser.email, phone: '', address: '' };
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(sessionUser));
+
+      closeAuthModal();
       updateAuthUI();
-      await fetchCart();
-      closeModal('authModal');
-      showToast('Account created! Welcome to MODAVÉ.');
+      showToast(`Welcome to MODAVÉ, ${newUser.name}!`);
     }
 
-    async function submitProfileUpdate(e) {
+    function handleLogin(e) {
       e.preventDefault();
-      const msgBox = document.getElementById('profileMsgBox');
-      const res = await fetch('/api/profile', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          full_name: document.getElementById('profName').value,
-          phone: document.getElementById('profPhone').value,
-          address: document.getElementById('profAddress').value,
-        }),
-      });
-      const data = await res.json();
-      msgBox.classList.remove('hidden');
-      if (!res.ok) {
-        msgBox.className = 'p-2.5 rounded-lg text-xs bg-red-50 text-red-700 border border-red-200';
-        msgBox.textContent = data.error;
-        return;
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+
+      const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+      const user = users.find(u => u.email === email);
+
+      if (!user || user.passwordHash !== hashPassword(password)) {
+        return showAuthError('Invalid email or password. Please verify your credentials.');
       }
-      currentUser = data.user;
+
+      const sessionUser = {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone || '',
+        address: user.address || ''
+      };
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(sessionUser));
+
+      closeAuthModal();
       updateAuthUI();
-      msgBox.className = 'p-2.5 rounded-lg text-xs bg-emerald-50 text-emerald-700 border border-emerald-200';
-      msgBox.textContent = 'Profile saved successfully.';
+      showToast(`Signed in as ${user.name}`);
     }
 
-    async function handleLogout() {
-      await fetch('/api/auth/logout', { method: 'POST' });
-      currentUser = null;
-      cartState = { items: [], summary: { total_items: 0, subtotal: 0, shipping_fee: 0, tax_amount: 0, total_amount: 0 } };
+    function logoutUser() {
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
       updateAuthUI();
-      renderCart();
-      closeModal('authModal');
+      navigate('shop');
       showToast('You have been logged out.');
     }
 
-    // ---------------------------------------------------------
-    // MODULE 4: SHOPPING CART MANAGEMENT
-    // ---------------------------------------------------------
-    function openCartDrawer() {
-      if (!currentUser) {
-        openAuthOrProfile();
-        showToast('Sign in to view your shopping bag.');
-        return;
-      }
-      document.getElementById('cartDrawer').classList.remove('hidden');
-    }
+    function renderProfileView() {
+      const user = getCurrentUser();
+      if (!user) return;
+      document.getElementById('profName').value = user.name;
+      document.getElementById('profEmail').value = user.email;
+      document.getElementById('profPhone').value = user.phone || '';
+      document.getElementById('profAddress').value = user.address || '';
 
-    async function fetchCart() {
-      const res = await fetch('/api/cart');
-      if (res.ok) {
-        cartState = await res.json();
-        renderCart();
-      }
-    }
+      const allOrders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
+      const userOrders = allOrders.filter(o => o.userEmail === user.email).reverse();
+      const container = document.getElementById('orderHistoryList');
 
-    function renderCart() {
-      const { items, summary } = cartState;
-      document.getElementById('cartBadge').textContent = summary.total_items;
-      document.getElementById('cartHeaderCount').textContent = `${summary.total_items} item${summary.total_items === 1 ? '' : 's'}`;
-      document.getElementById('cartSubtotal').textContent = formatINR(summary.subtotal);
-      document.getElementById('cartShipping').textContent = summary.shipping_fee === 0 ? 'FREE' : formatINR(summary.shipping_fee);
-      document.getElementById('cartTax').textContent = formatINR(summary.tax_amount);
-      document.getElementById('cartTotal').textContent = formatINR(summary.total_amount);
-
-      const container = document.getElementById('cartItemsContainer');
-      const checkoutBtn = document.getElementById('proceedCheckoutBtn');
-
-      if (items.length === 0) {
-        container.innerHTML = `<div class="text-center py-16 text-stone-400 text-sm">Your MODAVÉ shopping bag is currently empty.</div>`;
-        checkoutBtn.disabled = true;
+      if (userOrders.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 border border-dashed border-stone-200 rounded-xl">
+            <p class="text-sm text-stone-500">No orders placed yet.</p>
+            <button onclick="navigate('shop')" class="mt-3 text-xs font-semibold underline text-[#141414]">Browse MODAVÉ Collections</button>
+          </div>
+        `;
         return;
       }
 
-      checkoutBtn.disabled = false;
-      container.innerHTML = items.map(item => `
-        <div class="flex gap-4 border-b border-stone-200 pb-4">
-          <img src="${item.image_url}" alt="${item.name}" class="w-20 h-24 object-cover rounded-lg bg-stone-100" />
-          <div class="flex-1 flex flex-col justify-between">
+      container.innerHTML = userOrders.map(order => `
+        <div class="border border-stone-200 rounded-xl p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-100 text-xs">
             <div>
-              <div class="flex justify-between items-start gap-2">
-                <h4 class="text-sm font-semibold leading-snug">${item.name}</h4>
-                <button onclick="removeCartItem(${item.cart_item_id})" class="text-xs text-stone-400 hover:text-red-600">Remove</button>
+              <span class="font-bold text-[#141414]">Order #${order.orderId}</span>
+              <span class="text-stone-400 mx-2">•</span>
+              <span class="text-stone-500">${order.date}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold">${order.status}</span>
+              <span class="font-bold text-sm text-[#141414]">${formatINR(order.total)}</span>
+            </div>
+          </div>
+          <div class="mt-3 space-y-1.5 text-xs text-stone-700">
+            ${order.items.map(item => `
+              <div class="flex justify-between">
+                <span>${item.name} <span class="text-stone-400">(${item.size}, ${item.color}) × ${item.qty}</span></span>
+                <span class="font-medium">${formatINR(item.price * item.qty)}</span>
               </div>
-              <p class="text-xs text-stone-500 mt-0.5">Size: ${item.size} &nbsp;|&nbsp; Colour: ${item.color}</p>
-              <p class="text-xs font-semibold mt-1">${formatINR(item.line_total)}</p>
-            </div>
-            <div class="flex items-center space-x-3 mt-2">
-              <button onclick="updateCartQty(${item.cart_item_id}, ${item.quantity - 1})" class="w-6 h-6 rounded border border-stone-300 text-xs font-bold hover:bg-stone-100">−</button>
-              <span class="text-xs font-semibold">${item.quantity}</span>
-              <button onclick="updateCartQty(${item.cart_item_id}, ${item.quantity + 1})" class="w-6 h-6 rounded border border-stone-300 text-xs font-bold hover:bg-stone-100">+</button>
-              <span class="text-[11px] text-stone-400">(Max ${item.stock})</span>
-            </div>
+            `).join('')}
+          </div>
+          <div class="mt-3 pt-2 border-t border-stone-100 text-[11px] text-stone-500">
+            Deliver to: ${order.shipping.name}, ${order.shipping.address}, ${order.shipping.city} - ${order.shipping.pin} (${order.paymentMethod})
           </div>
         </div>
       `).join('');
     }
 
-    async function updateCartQty(cartItemId, newQty) {
-      const res = await fetch('/api/cart/update', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cart_item_id: cartItemId, quantity: newQty }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        showToast(data.error || 'Stock limit reached.');
-        return;
-      }
-      cartState = data;
-      renderCart();
-    }
-
-    async function removeCartItem(cartItemId) {
-      const res = await fetch(`/api/cart/remove/${cartItemId}`, { method: 'DELETE' });
-      if (res.ok) {
-        cartState = await res.json();
-        renderCart();
-        showToast('Item removed from bag.');
-      }
-    }
-
-    // ---------------------------------------------------------
-    // MODULE 5: CHECKOUT & ORDER MANAGEMENT
-    // ---------------------------------------------------------
-    function openCheckoutModal() {
-      closeModal('cartDrawer');
-      document.getElementById('checkoutFormView').classList.remove('hidden');
-      document.getElementById('orderConfirmationView').classList.add('hidden');
-      document.getElementById('checkoutErrorBox').classList.add('hidden');
-
-      if (currentUser) {
-        document.getElementById('shipName').value = currentUser.full_name;
-        document.getElementById('shipPhone').value = currentUser.phone;
-        if (currentUser.address) document.getElementById('shipAddress').value = currentUser.address;
-      }
-
-      document.getElementById('chkItemCount').textContent = cartState.summary.total_items;
-      document.getElementById('chkTotalAmount').textContent = formatINR(cartState.summary.total_amount);
-      document.getElementById('checkoutModal').classList.remove('hidden');
-    }
-
-    async function submitOrder(e) {
+    function updateProfile(e) {
       e.preventDefault();
-      const errBox = document.getElementById('checkoutErrorBox');
-      errBox.classList.add('hidden');
+      const user = getCurrentUser();
+      if (!user) return;
+      user.name = document.getElementById('profName').value.trim();
+      user.phone = document.getElementById('profPhone').value.trim();
+      user.address = document.getElementById('profAddress').value.trim();
 
-      const payload = {
-        shipping_name: document.getElementById('shipName').value,
-        shipping_phone: document.getElementById('shipPhone').value,
-        shipping_address: document.getElementById('shipAddress').value,
-        city: document.getElementById('shipCity').value,
-        pincode: document.getElementById('shipPincode').value,
-        payment_method: document.getElementById('shipPayment').value,
-      };
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(user));
 
-      const res = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+      const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+      const idx = users.findIndex(u => u.email === user.email);
+      if (idx !== -1) {
+        users[idx].name = user.name;
+        users[idx].phone = user.phone;
+        users[idx].address = user.address;
+        localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+      }
+
+      updateAuthUI();
+      showToast('Profile updated successfully.');
+    }
+
+    /* =========================================================================
+       MODULE 2: PRODUCT CATALOGUE, SEARCH & CATEGORY FILTERING
+       ========================================================================= */
+    function setCategory(category) {
+      currentCategory = category;
+      document.querySelectorAll('.nav-cat').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.classList.add('font-semibold', 'text-[#141414]', 'underline', 'underline-offset-8');
+        } else {
+          btn.classList.remove('font-semibold', 'text-[#141414]', 'underline', 'underline-offset-8');
+        }
       });
-      const data = await res.json();
+      navigate('shop');
+      renderCatalogue();
+    }
 
-      if (!res.ok) {
-        errBox.textContent = data.error || 'Could not complete order.';
-        errBox.classList.remove('hidden');
+    function handleSearch(query) {
+      currentSearch = query.trim().toLowerCase();
+      navigate('shop');
+      renderCatalogue();
+    }
+
+    function getProductIllustrationSVG(product) {
+      const primaryColor = product.colors[0].hex;
+      const secondaryColor = product.colors[1] ? product.colors[1].hex : '#B48A4E';
+      let motif = '';
+
+      if (product.category === 'Men') {
+        motif = `
+          <path d="M85 55 L110 42 L130 52 L150 42 L175 55 L190 95 L168 103 L160 80 L160 175 L100 175 L100 80 L92 103 L70 95 Z" fill="${primaryColor}" stroke="#141414" stroke-width="2"/>
+          <path d="M110 42 L130 66 L150 42" fill="none" stroke="#FAF9F6" stroke-width="2"/>
+          <line x1="130" y1="66" x2="130" y2="175" stroke="#FAF9F6" stroke-width="1.5" stroke-dasharray="3 3"/>
+        `;
+      } else if (product.category === 'Women') {
+        motif = `
+          <path d="M108 45 L122 45 L130 62 L138 45 L152 45 L162 85 L182 178 L78 178 L98 85 Z" fill="${primaryColor}" stroke="#141414" stroke-width="2"/>
+          <line x1="99" y1="92" x2="161" y2="92" stroke="${secondaryColor}" stroke-width="4"/>
+        `;
+      } else if (product.category === 'Kids') {
+        motif = `
+          <rect x="96" y="55" width="68" height="105" rx="12" fill="${primaryColor}" stroke="#141414" stroke-width="2"/>
+          <circle cx="130" cy="95" r="14" fill="${secondaryColor}" opacity="0.85"/>
+          <path d="M96 72 L75 95 L88 105 L96 92 M164 72 L185 95 L172 105 L164 92" fill="${primaryColor}" stroke="#141414" stroke-width="2"/>
+        `;
+      } else {
+        motif = `
+          <circle cx="130" cy="110" r="46" fill="none" stroke="#141414" stroke-width="3"/>
+          <circle cx="130" cy="110" r="38" fill="${primaryColor}" stroke="${secondaryColor}" stroke-width="2"/>
+          <line x1="130" y1="110" x2="130" y2="85" stroke="#FAF9F6" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="130" y1="110" x2="148" y2="110" stroke="#FAF9F6" stroke-width="2" stroke-linecap="round"/>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 260 220" class="w-full h-52 object-cover" role="img" aria-label="${product.name}">
+          <rect width="260" height="220" fill="${product.accentBg}"/>
+          <text x="16" y="26" font-size="9" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="2" fill="#57534E" font-weight="600">MODAVÉ ARCHIVE</text>
+          ${motif}
+          <text x="244" y="206" text-anchor="end" font-size="9" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="1.5" fill="#57534E">${product.id}</text>
+        </svg>
+      `;
+    }
+
+    function renderCatalogue() {
+      const stockFilter = document.getElementById('stockFilter').value;
+      const sortFilter = document.getElementById('sortFilter').value;
+
+      let filtered = PRODUCTS.filter(p => {
+        const matchesCat = currentCategory === 'All' || p.category === currentCategory;
+        const matchesQuery = !currentSearch ||
+          p.name.toLowerCase().includes(currentSearch) ||
+          p.description.toLowerCase().includes(currentSearch) ||
+          p.category.toLowerCase().includes(currentSearch);
+        const totalStock = getProductTotalStock(p.id);
+        const matchesStock = stockFilter === 'all' || totalStock > 0;
+        return matchesCat && matchesQuery && matchesStock;
+      });
+
+      if (sortFilter === 'price_asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortFilter === 'price_desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+
+      document.getElementById('catalogueHeading').textContent =
+        currentCategory === 'All' ? 'All Collections' : `${currentCategory}'s Collection`;
+      document.getElementById('catalogueCount').textContent =
+        `Showing ${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}${currentSearch ? ` matching "${currentSearch}"` : ''}`;
+
+      const grid = document.getElementById('productGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white border border-stone-200 rounded-2xl p-12 text-center">
+            <p class="font-serif-brand text-2xl font-bold text-stone-800">No matching pieces found</p>
+            <p class="text-xs text-stone-500 mt-1">Try adjusting your category filter or clearing the search term.</p>
+            <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-[#141414] text-white text-xs font-semibold rounded-md">Reset Filters</button>
+          </div>
+        `;
         return;
       }
 
-      // Refresh cart & product stock
-      await fetchCart();
-      await fetchProducts();
+      grid.innerHTML = filtered.map(product => {
+        const totalStock = getProductTotalStock(product.id);
+        const isOut = totalStock === 0;
+        return `
+          <article class="bg-white border border-stone-200 rounded-xl overflow-hidden flex flex-col justify-between hover:border-stone-400 transition group">
+            <div>
+              <div class="relative cursor-pointer" onclick="openProductDetail('${product.id}')">
+                ${getProductIllustrationSVG(product)}
+                ${isOut
+                  ? `<span class="absolute top-3 left-3 bg-red-700 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">Out of Stock</span>`
+                  : product.badge
+                    ? `<span class="absolute top-3 left-3 bg-[#141414] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">${product.badge}</span>`
+                    : ''
+                }
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-stone-500 mb-1">
+                  <span>${product.category}</span>
+                  <span class="${isOut ? 'text-red-600 font-semibold' : 'text-emerald-700 font-medium'}">
+                    ${isOut ? 'Unavailable' : `${totalStock} in stock`}
+                  </span>
+                </div>
+                <h3 onclick="openProductDetail('${product.id}')" class="font-semibold text-base text-[#141414] cursor-pointer group-hover:text-[#B48A4E] transition">
+                  ${product.name}
+                </h3>
+                <p class="text-xs text-stone-500 mt-1 line-clamp-2">${product.description}</p>
+              </div>
+            </div>
 
-      const ord = data.order;
-      document.getElementById('orderReceiptDetails').innerHTML = `
-        <p><strong>Order Number:</strong> ${ord.order_number}</p>
-        <p><strong>Date:</strong> ${ord.created_at}</p>
-        <p><strong>Deliver To:</strong> ${ord.shipping_name} (${ord.shipping_phone})</p>
-        <p><strong>Address:</strong> ${ord.shipping_address}</p>
-        <p><strong>Payment Mode:</strong> ${ord.payment_method}</p>
-        <p class="pt-2 border-t border-stone-200 font-bold text-sm">Total Paid: ${formatINR(ord.total_amount)}</p>
-      `;
-
-      document.getElementById('checkoutFormView').classList.add('hidden');
-      document.getElementById('orderConfirmationView').classList.remove('hidden');
+            <div class="px-4 pb-4 pt-2 flex items-center justify-between border-t border-stone-100">
+              <span class="font-bold text-base text-[#141414]">${formatINR(product.price)}</span>
+              <button onclick="openProductDetail('${product.id}')" class="text-xs font-semibold px-3 py-1.5 rounded-md border border-[#141414] text-[#141414] hover:bg-[#141414] hover:text-white transition">
+                Select Options
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
-    async function openOrdersModal() {
-      if (!currentUser) return;
-      const res = await fetch('/api/orders');
-      const data = await res.json();
-      const container = document.getElementById('ordersListContainer');
-      const orders = data.orders || [];
+    function resetFilters() {
+      currentCategory = 'All';
+      currentSearch = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('stockFilter').value = 'all';
+      document.getElementById('sortFilter').value = 'featured';
+      setCategory('All');
+    }
 
-      if (orders.length === 0) {
-        container.innerHTML = `<div class="text-center py-12 text-stone-400 text-sm">You haven't placed any orders yet.</div>`;
-      } else {
-        container.innerHTML = orders.map(o => `
-          <div class="border border-stone-200 rounded-xl p-4 space-y-2.5 bg-stone-50">
-            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-stone-200 pb-2">
-              <div>
-                <span class="text-xs font-bold tracking-wider uppercase text-[#111111]">${o.order_number}</span>
-                <span class="text-xs text-stone-500 ml-2">${o.created_at}</span>
+    /* =========================================================================
+       MODULE 3: PRODUCT DETAILS & VARIANT SELECTION
+       ========================================================================= */
+    function openProductDetail(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      activeProductId = productId;
+      selectedSize = null;
+      selectedColor = product.colors[0].name;
+
+      renderProductDetail();
+      navigate('product-detail');
+    }
+
+    function selectVariantSize(size) {
+      selectedSize = size;
+      renderProductDetail();
+    }
+
+    function selectVariantColor(colorName) {
+      selectedColor = colorName;
+      renderProductDetail();
+    }
+
+    function renderProductDetail() {
+      const product = PRODUCTS.find(p => p.id === activeProductId);
+      if (!product) return;
+
+      const variantStock = (selectedSize && selectedColor)
+        ? getVariantStock(product.id, selectedSize, selectedColor)
+        : null;
+
+      const canAdd = selectedSize && selectedColor && variantStock > 0;
+
+      document.getElementById('productDetailContainer').innerHTML = `
+        <div class="rounded-xl overflow-hidden border border-stone-200 flex items-center justify-center bg-stone-50">
+          ${getProductIllustrationSVG(product)}
+        </div>
+
+        <div class="flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-xs uppercase tracking-widest text-[#B48A4E] font-semibold">
+              <span>${product.category}</span>
+              <span>•</span>
+              <span>SKU: ${product.id}</span>
+            </div>
+            <h1 class="font-serif-brand text-3xl font-bold text-[#141414] mt-1">${product.name}</h1>
+            <div class="text-2xl font-bold text-[#141414] mt-3">${formatINR(product.price)} <span class="text-xs font-normal text-stone-500">inclusive of taxes</span></div>
+
+            <p class="text-sm text-stone-600 leading-relaxed mt-4">${product.description}</p>
+
+            <!-- Color Selector -->
+            <div class="mt-6">
+              <div class="text-xs font-semibold uppercase tracking-wider text-stone-700 mb-2">
+                Colour: <span class="text-[#141414]">${selectedColor || 'Select Colour'}</span>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">${o.status}</span>
+              <div class="flex flex-wrap gap-3">
+                ${product.colors.map(c => `
+                  <button
+                    type="button"
+                    onclick="selectVariantColor('${c.name}')"
+                    class="flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium transition ${selectedColor === c.name ? 'border-[#141414] bg-stone-100 font-semibold' : 'border-stone-300 hover:border-stone-500'}"
+                  >
+                    <span class="w-3.5 h-3.5 rounded-full border border-black/20" style="background-color:${c.hex}"></span>
+                    <span>${c.name}</span>
+                  </button>
+                `).join('')}
+              </div>
             </div>
-            <div class="space-y-1 text-xs">
-              ${o.items.map(i => `
-                <div class="flex justify-between">
-                  <span>${i.product_name} (${i.size}, ${i.color}) × ${i.quantity}</span>
-                  <span class="font-medium">${formatINR(i.line_total)}</span>
-                </div>
-              `).join('')}
+
+            <!-- Size Selector -->
+            <div class="mt-6">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-stone-700">
+                  Size: <span class="text-[#141414]">${selectedSize || 'Please choose a size'}</span>
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                ${product.sizes.map(sz => {
+                  const szStock = selectedColor ? getVariantStock(product.id, sz, selectedColor) : 1;
+                  const disabled = szStock === 0;
+                  const active = selectedSize === sz;
+                  return `
+                    <button
+                      type="button"
+                      ${disabled ? 'disabled' : ''}
+                      onclick="selectVariantSize('${sz}')"
+                      class="min-w-[48px] px-3 py-2 rounded-md border text-xs font-semibold transition ${
+                        disabled
+                          ? 'border-stone-200 bg-stone-100 text-stone-400 line-through cursor-not-allowed'
+                          : active
+                            ? 'border-[#141414] bg-[#141414] text-white'
+                            : 'border-stone-300 text-[#141414] hover:border-[#141414]'
+                      }"
+                    >
+                      ${sz}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
             </div>
-            <div class="flex justify-between items-center pt-2 border-t border-stone-200 text-xs">
-              <span class="text-stone-500">Shipped to: ${o.city} - ${o.pincode}</span>
-              <span class="font-bold text-sm">Total: ${formatINR(o.total_amount)}</span>
+
+            <!-- Real-time Variant Availability Indicator -->
+            <div class="mt-5 p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs">
+              ${!selectedSize
+                ? `<span class="text-stone-600">Select a size and colour above to check exact variant stock availability.</span>`
+                : variantStock > 0
+                  ? `<span class="text-emerald-700 font-semibold">● In Stock — ${variantStock} ${variantStock === 1 ? 'unit' : 'units'} available in ${selectedSize} / ${selectedColor}</span>`
+                  : `<span class="text-red-600 font-semibold">● Out of Stock for ${selectedSize} / ${selectedColor}. Please choose another variant.</span>`
+              }
             </div>
           </div>
-        `).join('');
+
+          <div class="mt-6 pt-5 border-t border-stone-200 flex flex-col sm:flex-row gap-3">
+            <button
+              type="button"
+              ${!canAdd ? 'disabled' : ''}
+              onclick="addSelectedVariantToCart()"
+              class="flex-1 py-3 px-6 rounded-md font-semibold text-sm transition ${
+                canAdd
+                  ? 'bg-[#141414] text-white hover:bg-stone-800'
+                  : 'bg-stone-200 text-stone-500 cursor-not-allowed'
+              }"
+            >
+              ${!selectedSize ? 'Select Size to Add' : variantStock === 0 ? 'Variant Out of Stock' : 'Add to Shopping Bag'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       MODULE 4: SHOPPING CART MANAGEMENT
+       ========================================================================= */
+    function getCart() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.CART) || '[]');
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function addSelectedVariantToCart() {
+      const product = PRODUCTS.find(p => p.id === activeProductId);
+      if (!product || !selectedSize || !selectedColor) {
+        showToast('Please select both size and colour before adding to bag.');
+        return;
       }
 
-      document.getElementById('ordersModal').classList.remove('hidden');
+      const available = getVariantStock(product.id, selectedSize, selectedColor);
+      if (available <= 0) {
+        showToast('Selected variant is out of stock.');
+        return;
+      }
+
+      const cart = getCart();
+      const variantKey = `${product.id}__${selectedSize}__${selectedColor}`;
+      const existing = cart.find(item => item.variantKey === variantKey);
+
+      if (existing) {
+        if (existing.qty + 1 > available) {
+          showToast(`Maximum available stock (${available}) already in your bag.`);
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        cart.push({
+          variantKey,
+          productId: product.id,
+          name: product.name,
+          category: product.category,
+          price: product.price,
+          size: selectedSize,
+          color: selectedColor,
+          qty: 1
+        });
+      }
+
+      saveCart(cart);
+      toggleCartDrawer(true);
+      showToast(`Added ${product.name} (${selectedSize}, ${selectedColor}) to bag.`);
     }
+
+    function updateCartQuantity(variantKey, delta) {
+      const cart = getCart();
+      const idx = cart.findIndex(i => i.variantKey === variantKey);
+      if (idx === -1) return;
+
+      const item = cart[idx];
+      const available = getVariantStock(item.productId, item.size, item.color);
+      const nextQty = item.qty + delta;
+
+      if (nextQty <= 0) {
+        cart.splice(idx, 1);
+      } else if (nextQty > available) {
+        showToast(`Only ${available} units available in stock for this variant.`);
+        return;
+      } else {
+        item.qty = nextQty;
+      }
+
+      saveCart(cart);
+    }
+
+    function removeFromCart(variantKey) {
+      const cart = getCart().filter(i => i.variantKey !== variantKey);
+      saveCart(cart);
+      showToast('Item removed from bag.');
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        updateCartUI();
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function updateCartUI() {
+      const cart = getCart();
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      document.getElementById('cartBadge').textContent = totalItems;
+      document.getElementById('drawerItemCount').textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'} selected`;
+      document.getElementById('cartSubtotalDisplay').textContent = formatINR(subtotal);
+
+      const proceedBtn = document.getElementById('proceedCheckoutBtn');
+      proceedBtn.disabled = cart.length === 0;
+
+      const container = document.getElementById('cartItemsContainer');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <p class="font-serif-brand text-xl font-bold text-stone-700">Your bag is empty</p>
+            <p class="text-xs text-stone-500 mt-1">Explore Men, Women, Kids & Accessories to add items.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => {
+        const maxStock = getVariantStock(item.productId, item.size, item.color);
+        return `
+          <div class="border border-stone-200 rounded-xl p-3.5 flex flex-col gap-2">
+            <div class="flex justify-between items-start gap-2">
+              <div>
+                <h4 class="text-sm font-semibold text-[#141414]">${item.name}</h4>
+                <p class="text-xs text-stone-500">Size: ${item.size} &nbsp;|&nbsp; Colour: ${item.color}</p>
+                <p class="text-[11px] text-stone-400 mt-0.5">Available stock: ${maxStock}</p>
+              </div>
+              <button onclick="removeFromCart('${item.variantKey}')" class="text-xs text-stone-400 hover:text-red-600">Remove</button>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-stone-100">
+              <div class="inline-flex items-center border border-stone-300 rounded-md">
+                <button onclick="updateCartQuantity('${item.variantKey}', -1)" class="px-2.5 py-1 text-xs font-bold hover:bg-stone-100">−</button>
+                <span class="px-3 py-1 text-xs font-semibold">${item.qty}</span>
+                <button onclick="updateCartQuantity('${item.variantKey}', 1)" class="px-2.5 py-1 text-xs font-bold hover:bg-stone-100">+</button>
+              </div>
+              <span class="font-bold text-sm text-[#141414]">${formatINR(item.price * item.qty)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       MODULE 5: CHECKOUT & ORDER MANAGEMENT
+       ========================================================================= */
+    function proceedToCheckout() {
+      const cart = getCart();
+      if (cart.length === 0) return;
+
+      const user = getCurrentUser();
+      if (!user) {
+        toggleCartDrawer(false);
+        openAuthOrProfile();
+        showToast('Please sign in or create an account to complete checkout.');
+        return;
+      }
+
+      toggleCartDrawer(false);
+
+      // Pre-fill profile details if saved
+      document.getElementById('shipName').value = user.name || '';
+      document.getElementById('shipPhone').value = user.phone || '';
+      document.getElementById('shipAddress').value = user.address || '';
+
+      renderCheckoutSummary();
+      navigate('checkout');
+    }
+
+    function calculateOrderTotals(cart) {
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const shipping = subtotal >= 1999 || subtotal === 0 ? 0 : 149;
+      const tax = Math.round(subtotal * 0.05);
+      const total = subtotal + shipping + tax;
+      return { subtotal, shipping, tax, total };
+    }
+
+    function renderCheckoutSummary() {
+      const cart = getCart();
+      const { subtotal, shipping, tax, total } = calculateOrderTotals(cart);
+
+      document.getElementById('checkoutSummaryItems').innerHTML = cart.map(item => `
+        <div class="flex justify-between items-start gap-2 border-b border-stone-100 pb-2">
+          <div>
+            <div class="font-medium text-[#141414]">${item.name}</div>
+            <div class="text-xs text-stone-500">${item.size} / ${item.color} × ${item.qty}</div>
+          </div>
+          <div class="font-semibold">${formatINR(item.price * item.qty)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('checkoutSubtotal').textContent = formatINR(subtotal);
+      document.getElementById('checkoutShipping').textContent = shipping === 0 ? 'FREE' : formatINR(shipping);
+      document.getElementById('checkoutTax').textContent = formatINR(tax);
+      document.getElementById('checkoutTotal').textContent = formatINR(total);
+    }
+
+    function placeOrder(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return openAuthOrProfile();
+
+      const cart = getCart();
+      const errEl = document.getElementById('checkoutError');
+      errEl.classList.add('hidden');
+
+      if (cart.length === 0) {
+        errEl.textContent = 'Your shopping bag is empty.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      // Final Stock Validation before committing order
+      const stockMap = getStockMap();
+      for (const item of cart) {
+        const key = `${item.size}-${item.color}`;
+        const available = (stockMap[item.productId] && stockMap[item.productId][key]) || 0;
+        if (item.qty > available) {
+          errEl.textContent = `Insufficient stock for ${item.name} (${item.size}, ${item.color}). Available: ${available}.`;
+          errEl.classList.remove('hidden');
+          return;
+        }
+      }
+
+      // Deduct stock
+      for (const item of cart) {
+        const key = `${item.size}-${item.color}`;
+        stockMap[item.productId][key] -= item.qty;
+      }
+      saveStockMap(stockMap);
+
+      const { subtotal, shipping, tax, total } = calculateOrderTotals(cart);
+      const orderRecord = {
+        orderId: 'MDV-' + Math.floor(100000 + Math.random() * 900000),
+        userEmail: user.email,
+        date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+        status: 'Confirmed',
+        items: cart,
+        subtotal,
+        shippingFee: shipping,
+        tax,
+        total,
+        paymentMethod: document.getElementById('shipPayment').value,
+        shipping: {
+          name: document.getElementById('shipName').value.trim(),
+          phone: document.getElementById('shipPhone').value.trim(),
+          address: document.getElementById('shipAddress').value.trim(),
+          city: document.getElementById('shipCity').value.trim(),
+          state: document.getElementById('shipState').value.trim(),
+          pin: document.getElementById('shipPin').value.trim()
+        }
+      };
+
+      const orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
+      orders.push(orderRecord);
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+
+      // Clear cart and refresh catalogue
+      saveCart([]);
+      renderCatalogue();
+
+      // Render Confirmation View
+      document.getElementById('confirmationContainer').innerHTML = `
+        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-2xl font-bold mb-4">✓</div>
+        <p class="text-xs uppercase tracking-widest text-[#B48A4E] font-semibold">Order Confirmed</p>
+        <h2 class="font-serif-brand text-3xl font-bold text-[#141414] mt-1">Thank You, ${orderRecord.shipping.name}!</h2>
+        <p class="text-sm text-stone-600 mt-2">Your MODAVÉ order <strong>#${orderRecord.orderId}</strong> has been placed and recorded in your account history.</p>
+
+        <div class="mt-6 text-left bg-stone-50 border border-stone-200 rounded-xl p-5 text-xs space-y-2">
+          <div class="flex justify-between"><span class="text-stone-500">Order Date:</span><span class="font-semibold">${orderRecord.date}</span></div>
+          <div class="flex justify-between"><span class="text-stone-500">Payment Mode:</span><span class="font-semibold">${orderRecord.paymentMethod}</span></div>
+          <div class="flex justify-between"><span class="text-stone-500">Total Paid:</span><span class="font-bold text-sm text-[#141414]">${formatINR(orderRecord.total)}</span></div>
+          <div class="pt-2 border-t border-stone-200 text-stone-600">
+            <strong>Delivery Address:</strong> ${orderRecord.shipping.address}, ${orderRecord.shipping.city}, ${orderRecord.shipping.state} - ${orderRecord.shipping.pin}
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <button onclick="openAuthOrProfile()" class="px-5 py-2.5 bg-[#141414] text-white text-xs font-semibold rounded-md hover:bg-stone-800 transition">View Order History</button>
+          <button onclick="navigate('shop')" class="px-5 py-2.5 border border-stone-300 text-xs font-semibold rounded-md hover:border-[#141414] transition">Continue Shopping</button>
+        </div>
+      `;
+
+      navigate('confirmation');
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    initDatabase();
+    updateAuthUI();
+    updateCartUI();
+    renderCatalogue();
   </script>
 </body>
 </html>
